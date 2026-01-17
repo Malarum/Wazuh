@@ -1,0 +1,27 @@
+<decoder name="haproxy">
+ <prematch>^\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d-\d\d:\d\d</prematch>
+</decoder>
+
+<decoder name="haproxy-1">
+  <parent>haproxy</parent>
+  <regex offset="after_parent"> (\S+)   haproxy  (\d+.\d+.\d+.\d+):(\d\d\d\d)</regex>
+  <order>severity, srcip, srcport</order>
+</decoder>
+
+<decoder name="haproxy-1">
+  <parent>haproxy</parent>
+  <regex>[(\d+/\S+/\d+:\d+:\d+:\d+.\d+)] (\S+)~</regex>
+  <order>time, public.service</order>
+</decoder>
+
+<decoder name="haproxy-1">
+  <parent>haproxy</parent>
+  <regex>~ (\S+)/(\S+)\s\S+/\S+/\S+/\S+/\d+ (\d+)</regex>
+  <order>backend.pool, real.server, status.code</order>
+</decoder>
+
+<decoder name="haproxy-1">
+  <parent>haproxy</parent>
+  <regex> \d/\d "(\.+)"</regex>
+  <order>request</order>
+</decoder>
